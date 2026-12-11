@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>No More Blanking: how to recall what you studied when it counts</title>
+<meta name="description" content="A calm, step-by-step guide for tired students who study hard and still blank on exams or forget it weeks later.">
+<style>
+:root{
+  --bg:#F6F8FB; --surface:#FFFFFF; --ink:#16202F; --muted:#445064; --line:#D5DCE6;
+  --cover:#2446A6; --cover-ink:#FFFFFF; --cover-soft:#D6E0FA;
+  --pencil:#F2C230; --pencil-ink:#16202F; --yes:#1D6F65; --no:#B42A25; --focus:#16202F;
+  --rule:#C9D3E8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0D1733; --surface:#15244B; --ink:#EAF0FB; --muted:#B4C0D8; --line:#2B3C6A;
+    --cover:#162A66; --cover-ink:#FFFFFF; --cover-soft:#C5D3F5;
+    --yes:#6FD3C4; --no:#FF9C93; --focus:#F2C230; --rule:#2B3C6A;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.display{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--pencil);color:var(--pencil-ink);padding:10px 16px;border-radius:6px;font-weight:600;z-index:10}
+.skip:focus{top:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* hero: an exam blue book cover */
+.hero{background:var(--cover);color:var(--cover-ink);padding:72px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.2vw,4rem);line-height:1.08;letter-spacing:-.01em;margin:0 0 20px;font-weight:700}
+.hero p.lead{font-size:1.25rem;line-height:1.5;margin:0 0 28px;color:var(--cover-soft);max-width:34rem}
+.hero .jump{font-weight:600;color:var(--cover-ink);text-underline-offset:4px}
+
+/* the recall demo: a ruled answer sheet */
+.sheet{background:#FFFFFF;color:#16202F;border-radius:6px;padding:28px 28px 26px;box-shadow:0 18px 40px rgba(0,0,0,.28);
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#D9E1F2 31px,#D9E1F2 32px);background-position:0 8px}
+.sheet .q{font-weight:700;font-size:1.15rem;line-height:32px;margin:0 0 6px}
+.sheet label{display:block;font-size:.9rem;color:#445064;line-height:32px}
+.sheet input[type=text]{width:100%;font:inherit;font-size:1.05rem;padding:8px 10px;border:2px solid #16202F;border-radius:4px;background:#FFFFFF;color:#16202F}
+.sheet .check{margin-top:14px;font:600 1rem system-ui,sans-serif;background:#16202F;color:#FFFFFF;border:0;border-radius:6px;padding:12px 20px;min-height:44px;cursor:pointer}
+.sheet .check:hover{background:#2446A6}
+.sheet .answer{margin-top:16px;padding:12px 14px;background:#FFF6D1;border-radius:4px;line-height:1.5}
+.sheet .answer[hidden]{display:none}
+.sheet .answer strong{display:block;margin-bottom:4px}
+.sheet .answer .src{display:block;margin-top:8px;font-size:.88rem;color:#445064}
+.sheet .answer.show{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+section.block{padding:84px 0}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.15;margin:0 0 16px;font-weight:700;letter-spacing:-.005em}
+.intro{max-width:44rem;color:var(--muted);font-size:1.15rem;margin:0 0 40px}
+
+/* result: three plain statements separated by rules */
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0}
+.three>div{padding:6px 28px 6px 0;margin-right:28px;border-right:1px solid var(--rule)}
+.three>div:last-child{border-right:0;margin-right:0}
+.three h3{font-size:1.25rem;margin:0 0 8px;line-height:1.25}
+.three p{margin:0;color:var(--muted)}
+.fine{margin:36px 0 0;color:var(--muted);font-size:.98rem;max-width:44rem}
+
+/* contents: a real sequence of 15 chapters */
+.contents{list-style:none;counter-reset:ch;margin:0;padding:0;columns:2;column-gap:56px}
+.contents li{counter-increment:ch;break-inside:avoid;padding:16px 0 16px 3rem;position:relative;border-top:1px solid var(--rule)}
+.contents li::before{content:counter(ch);position:absolute;left:0;top:14px;width:2rem;text-align:right;font:700 1.35rem/1.3 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:var(--muted)}
+.contents b{display:block;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.15rem;line-height:1.3;margin-bottom:2px}
+.contents span{color:var(--muted);font-size:.98rem}
+.plus{margin:32px 0 0;max-width:44rem}
+
+.fit{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px}
+.fit h2{font-size:1.7rem}
+.fit ul{list-style:none;margin:0;padding:0}
+.fit li{position:relative;padding:12px 0 12px 28px;border-top:1px solid var(--line)}
+.fit li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:12px;border-radius:50%}
+.fit .yes h2{color:var(--yes)} .fit .yes li::before{background:var(--yes)}
+.fit .no h2{color:var(--no)} .fit .no li::before{background:var(--no)}
+
+/* buy */
+.buy{padding:84px 0 96px}
+.buy-panel{max-width:640px;margin:0 auto;text-align:center}
+.buy-panel h2{margin-bottom:12px}
+.facts{list-style:none;margin:0 0 28px;padding:0;color:var(--muted)}
+.facts li{padding:2px 0}
+.price-row{display:flex;justify-content:center;align-items:baseline;gap:14px;margin:0 0 8px}
+.price{font:700 3.5rem/1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.was{font-size:1.4rem;color:var(--muted);text-decoration:line-through}
+.was:empty{display:none}
+.rating{margin:0 0 26px;color:var(--muted);min-height:1.6em}
+[data-gumroad-field="rating"]:empty{display:none}
+[data-gumroad-field="rating"]:not(:empty)::after{content:" out of 5 from "}
+.btn{display:inline-block;font:700 1.2rem/1 system-ui,sans-serif;background:var(--pencil);color:var(--pencil-ink);border:0;border-radius:10px;padding:20px 40px;min-height:56px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+footer{padding:0 0 48px;text-align:center;color:var(--muted);font-size:.9rem}
+
+@media (max-width:860px){
+  .hero{padding:48px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .contents{columns:1}
+  .three>div{border-right:0;margin-right:0;border-top:1px solid var(--rule);padding:18px 0}
+  .three>div:first-child{border-top:0}
+  section.block,.buy{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="display">“I studied for hours. Then I sat down at the exam and my mind went white.”</h1>
+      <p class="lead"><span data-gumroad-field="name">No More Blanking</span> is a calm, step-by-step guide to recalling what you studied when it counts.</p>
+      <a class="jump" href="#buy">Get the guide</a>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="demo-q">
+      <p class="q display" id="demo-q">Your mind goes white mid-exam. What do you do first?</p>
+      <label for="demo-in">Write your answer, then check it.</label>
+      <input id="demo-in" type="text" autocomplete="off" placeholder="Type your first move">
+      <button class="check" id="demo-btn" type="button" aria-controls="demo-ans" aria-expanded="false">Check my answer</button>
+      <div class="answer" id="demo-ans" role="status" hidden>
+        <strong>Breathe out slowly, skip it, come back.</strong>
+        Breathe out three times, mark the question and move on. Return later and write any keywords, steps, or a sketch. Partial pieces often pull the rest loose.
+        <span class="src">Try first, then check. That is the whole method, and it is Chapter 2.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="block">
+  <div class="wrap">
+    <h2 class="display">Walk in knowing how to get it back.</h2>
+    <p class="intro">You don’t need a new system. You swap a few habits for ones that make what you study stay put.</p>
+    <div class="three">
+      <div><h3 class="display">A plan for the moment you blank</h3><p>Know what to do in the first 60 seconds, and practice it before the exam, not during.</p></div>
+      <div><h3 class="display">Knowledge that lasts past the test</h3><p>Short reviews with growing gaps, so last month’s lectures are still there when you need them.</p></div>
+      <div><h3 class="display">Less rereading, more remembering</h3><p>Trade hours of highlighting for short rounds of testing yourself. Same effort, better recall.</p></div>
+    </div>
+    <p class="fine">A guide can’t promise a grade. It gives you a method you can start using tonight.</p>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0" aria-labelledby="inside">
+  <div class="wrap">
+    <h2 class="display" id="inside">What’s inside</h2>
+    <p class="intro">Fifteen chapters, one for each problem students run into. Each one gives you the problem in a student’s own words, why it happens, a step-by-step fix, the most common mistake, and a one-page checklist.</p>
+    <ol class="contents">
+      <li><b>Rereading Feels Productive, but Nothing Sticks</b><span>Swap rereading for a close-the-book recall routine.</span></li>
+      <li><b>Blanking in the Exam</b><span>What to do the moment your mind goes white, and how to practice before it does.</span></li>
+      <li><b>Cramming, Then Losing It All</b><span>A short-visit plan that beats the all-nighter.</span></li>
+      <li><b>I Don’t Know How to Space Out My Reviews</b><span>A simple revisit list with growing gaps.</span></li>
+      <li><b>Forgetting Everything Between Semesters</b><span>A small “keystone” list so old courses don’t vanish.</span></li>
+      <li><b>Too Much Material, and It All Blurs Together</b><span>A 10-minute same-day habit that keeps lectures apart.</span></li>
+      <li><b>My Flashcards Pile Up and Stop Working</b><span>Cap, reset, and write cards that test ideas, not wording.</span></li>
+      <li><b>I Memorize, but I Don’t Really Understand</b><span>Find the gaps by explaining it in plain words.</span></li>
+      <li><b>I’m Scared I’ll Forget Everything</b><span>Replace constant checking with a plan and a calming breath.</span></li>
+      <li><b>My Exam Is Months Away</b><span>Build return trips into a long runway so early study doesn’t fade.</span></li>
+      <li><b>Good Grades, but I Don’t Remember Anything</b><span>Decide what to keep and revisit it monthly.</span></li>
+      <li><b>I Stay Up Late Studying and Can’t Think Straight</b><span>A hard stop time and a lighter last hour.</span></li>
+      <li><b>Brain Fog and Forgetting Everyday Things</b><span>Track the basics, and know when to see a professional.</span></li>
+      <li><b>I Don’t Know Which Study Method Actually Works</b><span>A two-week test, so you keep what raises your quiz scores.</span></li>
+      <li><b>I’m So Overloaded That I Forget Half of What I Need to Do</b><span>Empty your head onto paper and pick three tasks.</span></li>
+    </ol>
+    <p class="plus"><strong>Also included:</strong> a “Read this first” page, a contents page, and a 7-day rescue plan to get you started.</p>
+  </div>
+</section>
+
+<section class="block fit" aria-label="Who this is for">
+  <div class="wrap fit-grid">
+    <div class="yes">
+      <h2 class="display">This is for you if…</h2>
+      <ul>
+        <li>You study hard, but your mind goes blank in exams or you forget it weeks later.</li>
+        <li>You’re tired and overwhelmed, and you want short, simple steps.</li>
+        <li>You’d rather change a few habits than learn a whole new system.</li>
+        <li>You want checklists you can print or screenshot and tick off.</li>
+      </ul>
+    </div>
+    <div class="no">
+      <h2 class="display">Skip this if…</h2>
+      <ul>
+        <li>You want a guaranteed grade. No guide can promise one.</li>
+        <li>You want an academic text with detailed citations. This is a practical guide.</li>
+        <li>You want an app, flashcard deck, or videos. It’s a PDF.</li>
+        <li>Your memory trouble is sudden, severe, or getting worse. Please see a doctor first.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="buy" id="buy" aria-labelledby="buy-h">
+  <div class="wrap buy-panel">
+    <h2 class="display" id="buy-h">Stop studying twice.</h2>
+    <ul class="facts">
+      <li>35-page PDF</li>
+      <li>15 chapters and 15 one-page checklists</li>
+      <li>A 7-day rescue plan</li>
+    </ul>
+    <div class="price-row">
+      <span class="was" data-gumroad-field="original-price"></span>
+      <span class="price" data-gumroad-field="price">See price at checkout</span>
+    </div>
+    <p class="rating"><span data-gumroad-field="rating"></span><span data-gumroad-field="review-count">Be the first to review</span></p>
+    <button class="btn" type="button" data-gumroad-action="buy">Get No More Blanking</button>
+  </div>
+</section>
+</main>
+
+<footer><p>No More Blanking is a study guide, not medical advice.</p></footer>
+
+<script>
+(function(){
+  var btn=document.getElementById("demo-btn"),ans=document.getElementById("demo-ans");
+  if(btn&&ans){
+    btn.addEventListener("click",function(){
+      ans.hidden=false;ans.classList.remove("show");void ans.offsetWidth;ans.classList.add("show");
+      btn.setAttribute("aria-expanded","true");btn.textContent="Check again";
+    });
+  }
+  var c=document.querySelector('[data-gumroad-field="review-count"]');
+  if(c&&/^\d/.test(c.textContent.trim())){c.textContent=c.textContent.trim()+" reviews";}
+})();
+</script>
+</body>
+</html>
